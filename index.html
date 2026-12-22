@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172a22">
+  <title>نوفا | متجر الأناقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">شحن مجاني للطلبات فوق ١٬٥٠٠ ج.م · استبدال خلال ١٤ يومًا</div>
+
+  <header class="header">
+    <a class="brand" href="#" aria-label="نوفا الرئيسية">NOVA<span>.</span></a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#shop">الرئيسية</a>
+      <a href="#shop">وصل حديثًا</a>
+      <a href="#shop" data-category-link="ملابس">ملابس</a>
+      <a href="#shop" data-category-link="حقائب">حقائب</a>
+      <a href="#shop" data-category-link="إكسسوارات">إكسسوارات</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="البحث">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <button class="icon-button" aria-label="الحساب">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.8-4.2 3.3-6.3 7.5-6.3S18.7 16.8 19.5 21"></path></svg>
+      </button>
+      <button class="icon-button cart-button" id="cartToggle" aria-label="سلة التسوق">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2h10.8L21 7H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-button" id="menuToggle" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      <input id="searchInput" type="search" placeholder="ابحث عن منتج..." autocomplete="off">
+      <button id="searchClose" aria-label="إغلاق">إغلاق</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">مجموعة الصيف ٢٠٢٦</p>
+        <h1>أسلوبك.<br><em>بصمتك الخاصة.</em></h1>
+        <p class="hero-description">قطع مختارة بعناية لأسلوب هادئ، عصري، ولا يُنسى.</p>
+        <a class="primary-button" href="#shop">تسوق المجموعة <span>←</span></a>
+      </div>
+      <div class="hero-image">
+        <div class="hero-badge"><strong>٢٠%</strong><span>خصم<br>الموسم</span></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="مميزات المتجر">
+      <div><span class="benefit-icon">◇</span><div><strong>جودة مضمونة</strong><small>خامات مختارة بعناية</small></div></div>
+      <div><span class="benefit-icon">↗</span><div><strong>توصيل سريع</strong><small>خلال ٢–٤ أيام عمل</small></div></div>
+      <div><span class="benefit-icon">↺</span><div><strong>إرجاع بسهولة</strong><small>خلال ١٤ يومًا</small></div></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">مختارات نوفا</p>
+          <h2>الأكثر رواجًا</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="الكل">الكل</button>
+          <button class="filter" data-category="ملابس">ملابس</button>
+          <button class="filter" data-category="حقائب">حقائب</button>
+          <button class="filter" data-category="إكسسوارات">إكسسوارات</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">نشرة نوفا</p>
+        <h2>كن قريبًا من الجديد</h2>
+      </div>
+      <form id="newsletterForm">
+        <input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">
+        <button type="submit">اشترك</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">NOVA<span>.</span></a>
+    <p>اختيارات هادئة لكل يوم.</p>
+    <div class="footer-links"><a href="#">تواصل معنا</a><a href="#">الشحن والاستبدال</a><a href="#">سياسة الخصوصية</a></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="cart-header">
+      <h2>سلة التسوق <span id="drawerCount">(0)</span></h2>
+      <button id="cartClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="subtotal"><span>المجموع</span><strong id="cartTotal">٠ ج.م</strong></div>
+      <button class="checkout-button" id="checkoutButton">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">تمت الإضافة للسلة</div>
+  <script src="script.js"></script>
+</body>
+</html>
